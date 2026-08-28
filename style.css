@@ -1,0 +1,373 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: Arial, sans-serif;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6a0dad,
+      #9b4dca,
+      #d8a7ff
+    );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-x: hidden;
+
+  color: #fff;
+}
+
+
+/* =========================
+   Плавающие сердечки
+========================= */
+
+.heart {
+  position: fixed;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 25px;
+
+  animation: float 6s linear infinite;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+@keyframes float {
+  from {
+    transform:
+      translateY(110vh)
+      rotate(0deg);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    transform:
+      translateY(-10vh)
+      rotate(360deg);
+
+    opacity: 0;
+  }
+}
+
+
+/* =========================
+   Основной контейнер
+========================= */
+
+.container {
+  width: 90%;
+  max-width: 600px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  border-radius: 25px;
+
+  padding: 35px;
+
+  box-shadow:
+    0 15px 40px
+    rgba(40, 0, 70, 0.35);
+
+  text-align: center;
+
+  position: relative;
+
+  z-index: 2;
+
+  animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   Заголовки
+========================= */
+
+h1 {
+  margin-top: 0;
+
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 23px;
+
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 17px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================
+   Поля ввода
+========================= */
+
+input,
+textarea {
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 15px;
+
+  outline: none;
+
+  font-size: 16px;
+
+  margin: 10px 0;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  color: #4b176b;
+
+  font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+  box-shadow:
+    0 0 0 3px
+    rgba(255, 255, 255, 0.35);
+}
+
+textarea {
+  min-height: 130px;
+
+  resize: vertical;
+}
+
+
+/* =========================
+   Кнопки
+========================= */
+
+button {
+  border: none;
+
+  border-radius: 15px;
+
+  padding: 14px 25px;
+
+  margin: 8px;
+
+  background: #fff;
+
+  color: #7215a3;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+
+  background: #f3ddff;
+
+  box-shadow:
+    0 5px 15px
+    rgba(40, 0, 70, 0.2);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: 3px solid
+    rgba(255, 255, 255, 0.8);
+
+  outline-offset: 3px;
+}
+
+
+/* =========================
+   Кнопки ответов
+========================= */
+
+.answer-buttons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+}
+
+
+/* =========================
+   Скрытие элементов
+========================= */
+
+.hidden {
+  display: none !important;
+}
+
+
+/* =========================
+   Ошибка
+========================= */
+
+.error {
+  color: #ffd1d1;
+
+  min-height: 25px;
+
+  font-weight: bold;
+
+  margin-top: 5px;
+}
+
+
+/* =========================
+   Результаты
+========================= */
+
+.result {
+  text-align: left;
+
+  background:
+    rgba(255, 255, 255, 0.12);
+
+  padding: 15px;
+
+  border-radius: 15px;
+
+  margin: 12px 0;
+
+  overflow-wrap: anywhere;
+}
+
+.result strong {
+  color: #ffe6ff;
+}
+
+.result p {
+  margin-bottom: 0;
+}
+
+
+/* =========================
+   Решение
+========================= */
+
+.solution {
+  background:
+    rgba(255, 255, 255, 0.12);
+
+  padding: 15px;
+
+  border-radius: 15px;
+
+  text-align: left;
+
+  margin-top: 15px;
+}
+
+.solution li {
+  margin: 8px 0;
+}
+
+
+/* =========================
+   Сердце-заголовок
+========================= */
+
+.heart-title {
+  font-size: 50px;
+}
+
+
+/* =========================
+   Мобильные устройства
+========================= */
+
+@media (max-width: 600px) {
+  .container {
+    width: 94%;
+
+    padding: 25px 18px;
+
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  button {
+    padding: 13px 20px;
+
+    font-size: 15px;
+  }
+
+  .heart-title {
+    font-size: 42px;
+  }
+}
+
+
+/* =========================
+   Если пользователь отключил
+   анимации
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}
