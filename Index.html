@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Тест 💜</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Экран пароля -->
+  <main class="container" id="passwordScreen">
+    <div class="heart-title">💜</div>
+
+    <h1>Секретный тест</h1>
+
+    <p>Введите пароль, чтобы начать</p>
+
+    <form id="passwordForm">
+      <input
+        type="password"
+        id="password"
+        placeholder="Введите пароль..."
+        autocomplete="off"
+        required
+      >
+
+      <button type="submit">
+        Войти 💜
+      </button>
+    </form>
+
+    <div
+      class="error"
+      id="passwordError"
+      aria-live="polite"
+    ></div>
+  </main>
+
+
+  <!-- Вопросы -->
+  <main class="container hidden" id="quizScreen">
+
+    <!-- Вопрос 1 -->
+    <section id="question1">
+      <h1>Вопрос 1 💜</h1>
+
+      <h2>
+        Боишься ли ты общаться со своей супругой?
+      </h2>
+
+      <div class="answer-buttons">
+        <button type="button" data-answer="Да">Да</button>
+
+        <button type="button" data-answer="Нет">Нет</button>
+
+        <button type="button" data-answer="Чуть да, чуть нет">
+          Чуть да, чуть нет
+        </button>
+      </div>
+    </section>
+
+
+    <!-- Вопрос 2 -->
+    <section id="question2" class="hidden">
+      <h1>Вопрос 2 💜</h1>
+
+      <h2>
+        Если да — почему?<br>
+        А если нет — тоже напиши почему.
+      </h2>
+
+      <textarea
+        id="reason"
+        placeholder="Запишите свой ответ..."
+      ></textarea>
+
+      <button type="button" id="reasonButton">
+        Продолжить 💜
+      </button>
+    </section>
+
+
+    <!-- Вопрос 3 -->
+    <section id="question3" class="hidden">
+      <h1>Вопрос 3 💜</h1>
+
+      <h2>
+        Есть ли способы решения этой проблемы?
+      </h2>
+
+      <textarea
+        id="solution"
+        placeholder="Напишите свои способы решения..."
+      ></textarea>
+
+      <button type="button" id="finishButton">
+        Завершить 💜
+      </button>
+    </section>
+
+  </main>
+
+
+  <!-- Результаты -->
+  <main class="container hidden" id="resultScreen">
+
+    <div class="heart-title">💜❤️💜</div>
+
+    <h1>Твои ответы</h1>
+
+
+    <div class="result">
+      <strong>
+        1. Боишься ли ты общаться со своей супругой?
+      </strong>
+
+      <p id="resultAnswer1"></p>
+    </div>
+
+
+    <div class="result">
+      <strong>2. Почему?</strong>
+
+      <p id="resultReason"></p>
+    </div>
+
+
+    <div class="result">
+      <strong>3. Способы решения проблемы</strong>
+
+      <p id="resultSolution"></p>
+    </div>
+
+
+    <div class="solution">
+      <strong>💡 Возможные способы решения:</strong>
+
+      <ul>
+        <li>
+          Спокойно поговорить друг с другом без обвинений.
+        </li>
+
+        <li>
+          Попробовать объяснить свои чувства словами.
+        </li>
+
+        <li>
+          Слушать друг друга и не перебивать.
+        </li>
+
+        <li>
+          Обсуждать проблему, а не искать виноватого.
+        </li>
+
+        <li>
+          Если разговоры не помогают — обратиться к семейному психологу.
+        </li>
+      </ul>
+    </div>
+
+
+    <button type="button" id="restartButton">
+      Пройти заново 🔄
+    </button>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
